@@ -1,0 +1,18 @@
+{
+  "$schema": "https://deno.land/x/deno/cli/schemas/config-file.v1.json",
+  "name": "@mehdi/h-dashboard",
+  "version": "1.0.0",
+  "description": "H-Dashboard — native desktop calendar app",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "dev": "deno run --watch --allow-net --allow-env --allow-read --allow-run --allow-ffi --allow-write src/main.ts",
+    "build": "deno compile --allow-net --allow-env --allow-read --allow-run --allow-ffi --allow-write --output dist/h-dashboard.exe src/main.ts",
+    "build:windows": "deno compile --allow-net --allow-env --allow-read --allow-run --allow-ffi --allow-write --output dist/h-dashboard.exe --target x86_64-pc-windows-msvc src/main.ts",
+    "start": "deno run --allow-net --allow-env --allow-read --allow-run --allow-ffi --allow-write src/main.ts",
+    "clean": "rm -rf dist"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true
+  }
+}
